@@ -1,0 +1,33 @@
+# Render Blueprint: one free web service + one free PostgreSQL.
+# Free instances have 512 MB RAM and an ephemeral disk: the API keeps uploads in PostgreSQL,
+# seeds demo data in the background on first start and runs its job queue in-process.
+services:
+  - type: web
+    name: sayyara-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install uv==0.10.9 && uv sync --frozen --no-dev
+    startCommand: .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: WEB_ORIGIN
+        sync: false
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: DB_POOL_SIZE
+        value: "5"
+      - key: JOB_WORKERS
+        value: "1"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false

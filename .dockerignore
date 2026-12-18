@@ -1,0 +1,14 @@
+.venv
+.pgdata*
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.hypothesis
+__pycache__
+.env
+.env.*
+!.env.example
+.git
+.github
+tests
+docs

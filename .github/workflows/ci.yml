@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: sayyara
+          POSTGRES_PASSWORD: sayyara
+          POSTGRES_DB: sayyara
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U sayyara"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://sayyara:sayyara@localhost:5432/sayyara
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.10.9"
+      - run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check
+      - name: Format
+        run: uv run ruff format --check
+      - name: Types (mypy --strict)
+        run: uv run mypy app
+      - name: Tests (real PostgreSQL 16)
+        run: uv run pytest
+      - name: Migrations match the models
+        env:
+          DATABASE_URL: postgresql://sayyara:sayyara@localhost:5432/sayyara
+        run: uv run alembic upgrade head && uv run alembic check

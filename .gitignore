@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+*.log
+
+# Local databases (embedded PostgreSQL data directories)
+.pgdata/
+.pgdata-*/
+
+# Uploaded images (the API stores uploads in PostgreSQL; never commit local copies)
+uploads/
+media/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
