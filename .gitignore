@@ -15,7 +15,7 @@ htmlcov/
 .pgdata-*/
 
 # Uploaded images (the API stores uploads in PostgreSQL; never commit local copies)
-uploads/
+/uploads/
 media/
 
 # Environment
